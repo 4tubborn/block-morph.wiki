@@ -1,50 +1,125 @@
-# Develop
+# APIs
 
-## APIs
+Also see [[note]] for better understanding.
+
+## Function Tags
 
 These APIs are function tags.
 
 ### `#block-morph:api/create/start`
 
-Execute when start to create the structure.
+Triggered when starting the creation of the structure, regardless of whether the targeted block is valid.
 
-Execution Context:
+**Execution Context:**
 
-|Type|Value|
-|---|---|
-|Executor|The player who creates the structure|
-|Dimension|Where the player is in|
-|Position|The position of player|
-|Rotation|The rotation of player|
-|Anchor|The feet of the player|
+| Context | Value |
+| --- | --- |
+| Executor | The player who creates the structure |
+| Dimension | The player's current dimension |
+| Position | The position of the player |
+| Rotation | The rotation of the player |
+| Anchor | feet |
+
+---
 
 ### `#block-morph:api/create/loop`
 
-Execute when post update to blocks that are legal in the structure, before removing the blocks.
+Triggered during post-updates for valid blocks in the structure, immediately before removing the blocks. Each block update triggers this tag once. Invalid blocks will not respond.
 
-Execution Context:
+**Execution Context:**
 
-|Type|Value|
-|---|---|
-|Executor|The player who creates the structure/The block entity or the the item entity[^1]|
-|Dimension|Where the player is in|
-|Position|The position of block|
-|Rotation|The rotation of player|
-|Anchor|The feet of the player|
+| Context | Value |
+| --- | --- |
+| Executor | Player (1st update) / Block displays or item displays (subsequent updates) |
+| Dimension | The player's current dimension |
+| Position | The position of the block |
+| Rotation | The rotation of the player |
+| Anchor | feet |
 
-[^1]: The first time is the player and all other updates are block/item entities.
+---
 
 ### `#block-morph:api/create/finish`
 
-Execute when finish to create the structure.
+Triggered when finishing the creation of the structure. Will not trigger if the targeted block is invalid.
 
-Execution Context:
+**Execution Context:**
 
-|Type|Value|
-|---|---|
-|Executor|The player who creates the structure|
-|Dimension|Where the player is in|
-|Position|The position of player|
-|Rotation|The rotation of player|
-|Anchor|The feet of the player|
+| Context | Value |
+| --- | --- |
+| Executor | The player who creates the structure |
+| Dimension | The player's current dimension |
+| Position | The position of the player |
+| Rotation | The rotation of the player |
+| Anchor | feet |
 
+---
+
+### `#block-morph:api/blockify/start`
+
+Triggered when starting to transform the structure into blocks.
+
+**Execution Context:**
+
+| Context | Value |
+| --- | --- |
+| Executor | The player who blockifies the structure |
+| Dimension | The player's current dimension |
+| Position | The position of the player |
+| Rotation | The rotation of the player |
+| Anchor | feet |
+
+---
+
+### `#block-morph:api/blockify/loop`
+
+Triggered during blockifying the structure, immediately after placing the blocks. Each block/item display triggers this tag once.
+
+**Execution Context:**
+
+| Context | Value |
+| --- | --- |
+| Executor | Block display or item display |
+| Dimension | The root's current dimension |
+| Position | The position of the root |
+| Rotation | The rotation of the root |
+| Anchor | feet |
+
+---
+
+### `#block-morph:api/blockify/finish`
+
+Triggered when finishing blockifying the structure.
+
+**Execution Context:**
+
+| Context | Value |
+| --- | --- |
+| Executor | The player who creates the structure |
+| Dimension | The player's current dimension |
+| Position | The position of the player |
+| Rotation | The rotation of the player |
+| Anchor | feet |
+
+## Block Tags
+
+These APIs are block tags.
+
+### `#block-morph:structure_disallowed`
+
+Blocks that are invalid in structures. Most of them are commmon in a normal world.
+
+---
+
+### `#block-morph:tinted`
+
+Blocks that will transform into item displays instead of block displays.
+
+Blocks that will use tinted models.
+
+> Note: you still need to define an overridden item model mappings for that block. You can check python scripts in `resourcepack` branch.
+
+## Predicates
+
+### `block-morph:is_in_morph`
+
+Check whether the player is morphed.
