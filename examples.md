@@ -1,6 +1,6 @@
 # Examples
 
-Some built-in features are powered by [[API]]. Check them in `data/block-morph-demo` folder.
+Some built-in features are powered by [[API]]. Check them out in the `data/block-morph-demo` folder in the `datapack` branch.
 
 ## Tick
 
