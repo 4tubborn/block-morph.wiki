@@ -4,7 +4,7 @@ Also see [[note]] for better understanding.
 
 ## Function Tags
 
-These APIs are function tags.
+These APIs are function tags. Add your functions into these tags.
 
 ### `#block-morph:api/create/start`
 
@@ -102,7 +102,7 @@ Triggered when finishing blockifying the structure.
 
 ## Block Tags
 
-These APIs are block tags.
+These APIs are block tags. Add new blocks into these tags.
 
 ### `#block-morph:structure_disallowed`
 
@@ -119,6 +119,8 @@ Blocks that will use tinted models.
 > Note: you still need to define an overridden item model mappings for that block. You can check Python scripts in the `resourcepack` branch.
 
 ## Predicates
+
+These APIs are predicates. Call them directly as needed.
 
 ### `block-morph:is_in_morph`
 
