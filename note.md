@@ -11,6 +11,8 @@
 
 ### Create structures
 
+* All valid blocks transform into block/item displays and they ride on the root entity - text display.
+
 ### Tick
 
 * The rotation of the root is always towards the south, which is the default rotation of entities.
@@ -27,3 +29,13 @@
 * `#block-morph:disallowed_candidates`:
 
 *(Unused)* Other blocks that probably need to be invalid in structures.
+
+### Scoreboard Tags
+
+* root:
+
+`block-morph.root`
+
+* block/item displays:
+
+`block-morph.visual`
