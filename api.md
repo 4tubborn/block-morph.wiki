@@ -116,7 +116,7 @@ Blocks that will transform into item displays instead of block displays.
 
 Blocks that will use tinted models.
 
-> Note: you still need to define an overridden item model mappings for that block. You can check Python scripts in the `resourcepack` branch.
+> Note: you still need to define an overridden item model dispatches for that block item. You can check Python scripts in the `resourcepack` branch.
 
 ## Predicates
 
