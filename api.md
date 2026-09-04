@@ -24,7 +24,7 @@ Triggered when starting the creation of the structure, regardless of whether the
 
 ### `#block-morph:api/create/loop`
 
-Triggered during post-updates for valid blocks in the structure, immediately before removing the blocks. Each block update triggers this tag once. Invalid blocks will not respond.
+Triggered during post-updates for valid blocks in the structure, immediately after processing the data, before removing the blocks. Each block update triggers this tag once. Invalid blocks will not respond.
 
 **Execution Context:**
 
