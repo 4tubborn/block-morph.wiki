@@ -42,5 +42,5 @@ Recommend the following instructions for logic decoupling:
 
 1. Initialize in `#block-morph:api/create/start` .
 2. Define condition statements in `#block-morph:api/create/loop` .
-3. Apply effects in `#block-morph:api/create/start`.
+3. Apply effects in `#block-morph:api/create/finish`.
 4. Remove effects in `#block-morph:api/blockify/finish` .
